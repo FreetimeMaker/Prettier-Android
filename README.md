@@ -1,9 +1,18 @@
 # Prettier-Android
 
-Format Kotlin (`.kt`, `.kts`), Android XML (`.xml`), TOML (`.toml`), and YAML
-(`.yaml`, `.yml`) with one Prettier plugin.
-Kotlin runs in-process via WebAssembly. No Java, Gradle, or external formatter
+Format Android and Kotlin Multiplatform project files with one Prettier plugin.
+Kotlin runs in-process via WebAssembly. No JVM, Gradle, or external formatter
 is required. The plugin works offline after npm installation.
+
+- Kotlin (`.kt`, `.kts`), including Compose and Gradle Kotlin DSL.
+- Java (`.java`) and Gradle Groovy DSL (`.gradle`, `.groovy`).
+- Android manifests and resources (`.xml`) and XML-based iOS files (`.plist`,
+  `.entitlements`, `.xcprivacy`, `.storyboard`, `.xib`). Binary plists are not
+  supported.
+- Gradle version catalogs (`.toml`), build and wrapper settings (`.properties`),
+  and CI workflows (`.yaml`, `.yml`).
+- Shell (`.sh`, `.bash`) and PowerShell scripts, modules, and data files
+  (`.ps1`, `.psm1`, `.psd1`).
 
 ## Setup
 
@@ -20,15 +29,19 @@ Add the plugin to `.prettierrc.json`:
 ```
 
 ```sh
-npx prettier --write "**/*.{kt,kts,xml,toml,yaml,yml}"
+npx prettier --write "**/*.{kt,kts,java,gradle,groovy,xml,plist,entitlements,xcprivacy,storyboard,xib,toml,properties,yaml,yml,sh,bash,ps1,psm1,psd1}"
 ```
+
+Add generated files, build directories, and machine-specific files such as
+`local.properties` to your project's `.prettierignore` before running the bulk
+command.
 
 Kotlin uses [Scalar Kotlin Formatter][kotlin] in `kotlinlang` style (four-space
 indentation). It honors Prettier's `printWidth` and `endOfLine`, but does not
 adjust Kotlin indentation based on `tabWidth` or `useTabs`.
 
 XML uses [Prettier's XML plugin][xml] and defaults to strict whitespace handling
-so mixed content such as `Hallo <b>Welt</b> !` retains its spacing. If you want
+so mixed content such as `Hello <b>World</b> !` retains its spacing. If you want
 Prettier to reindent element-only XML more aggressively, set
 `xmlWhitespaceSensitivity: "ignore"` in an override restricted to those files.
 Avoid applying it to string resources with significant whitespace.
@@ -40,7 +53,7 @@ extra plugins.
 
 ## Tests
 
-Run `npm test` to check parser inference and formatting for all four languages.
+Run `npm test` to check parser inference and formatting for the supported files.
 
 [kotlin]: https://www.npmjs.com/package/@scalar/kotlin-fmt
 [xml]: https://github.com/prettier/plugin-xml

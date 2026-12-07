@@ -1,7 +1,7 @@
 {
     "name": "prettier-android",
     "version": "1.1.0",
-    "description": "A Prettier plugin for Kotlin, Android XML, TOML, and YAML.",
+    "description": "A Prettier plugin for Android and Kotlin Multiplatform projects.",
     "type": "module",
     "main": "index.js",
     "scripts": {
@@ -19,6 +19,11 @@
     "dependencies": {
         "@prettier/plugin-xml": "^3.4.2",
         "@scalar/kotlin-fmt": "^0.5.0",
+        "prettier-plugin-groovy": "^0.2.1",
+        "prettier-plugin-java": "^2.12.0",
+        "prettier-plugin-powershell": "^2.2.1",
+        "prettier-plugin-properties": "^0.4.0",
+        "prettier-plugin-sh": "^0.20.2",
         "prettier-plugin-toml": "^4.1.0",
         "prettier-plugin-yaml": "^1.3.2"
     },
@@ -35,6 +40,9 @@
     "keywords": [
         "prettier",
         "android",
+        "kotlin",
+        "kotlin-multiplatform",
+        "gradle",
         "formatter",
         "prettier-plugin"
     ],

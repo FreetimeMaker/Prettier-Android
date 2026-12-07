@@ -14,6 +14,19 @@ test('infers parsers from Android project filenames', async () => {
         ['gradle/libs.versions.toml', 'toml'],
         ['.github/workflows/build.yaml', 'yaml'],
         ['lefthook.yml', 'yaml'],
+        ['scripts/build.sh', 'sh'],
+        ['scripts/build.ps1', 'powershell'],
+        ['scripts/helpers.psm1', 'powershell'],
+        ['scripts/settings.psd1', 'powershell'],
+        ['app/src/main/java/example/MainActivity.java', 'java'],
+        ['gradle.properties', 'dot-properties'],
+        ['gradle/wrapper/gradle-wrapper.properties', 'dot-properties'],
+        ['app/build.gradle', 'groovy'],
+        ['settings.gradle', 'groovy'],
+        ['iosApp/Info.plist', 'xml'],
+        ['iosApp/LaunchScreen.storyboard', 'xml'],
+        ['iosApp/iosApp.entitlements', 'xml'],
+        ['iosApp/PrivacyInfo.xcprivacy', 'xml'],
     ]) {
         assert.equal(
             (await prettier.getFileInfo(filepath, { plugins })).inferredParser,
@@ -57,6 +70,67 @@ test('formats YAML with the external plugin and its options', async () => {
         yamlQuoteKeys: true,
     })
     assert.equal(formatted, '"build": { "runs": [lint, test] }\n')
+})
+
+test('formats Java sources without a JVM', async () => {
+    assert.equal(
+        await prettier.format('class MainActivity{int answer(){return 42;}}', {
+            plugins,
+            filepath: 'MainActivity.java',
+        }),
+        'class MainActivity {\n\n  int answer() {\n    return 42;\n  }\n}\n'
+    )
+})
+
+test('formats Gradle properties and preserves escaped Windows paths', async () => {
+    const input = String.raw`sdk.dir=C:\\Android\\Sdk`
+    assert.equal(
+        await prettier.format(input, {
+            plugins,
+            filepath: 'gradle.properties',
+        }),
+        String.raw`sdk.dir = C:\\Android\\Sdk` + '\n'
+    )
+})
+
+test('formats Shell scripts', async () => {
+    assert.equal(
+        await prettier.format('if true;then\necho ok\nfi\n', {
+            plugins,
+            filepath: 'build.sh',
+            tabWidth: 2,
+        }),
+        'if true; then\n  echo ok\nfi\n'
+    )
+})
+
+test('formats PowerShell scripts', async () => {
+    assert.equal(
+        await prettier.format('if(1 -eq 1){\nWrite-Output "ok"\n}\n', {
+            plugins,
+            filepath: 'build.ps1',
+            powershellIndentSize: 2,
+        }),
+        'if (1 -eq 1) {\n  Write-Output "ok"\n}\n'
+    )
+})
+
+test('formats Gradle Groovy scripts', async () => {
+    const input = 'plugins{\n    id "com.android.application"\n}\n'
+    assert.equal(
+        await prettier.format(input, { plugins, filepath: 'build.gradle' }),
+        'plugins {\n  id "com.android.application"\n}'
+    )
+})
+
+test('formats Apple privacy manifests as XML', async () => {
+    assert.equal(
+        await prettier.format('<plist version = "1.0"><dict/></plist>', {
+            plugins,
+            filepath: 'PrivacyInfo.xcprivacy',
+        }),
+        '<plist version="1.0"><dict /></plist>\n'
+    )
 })
 
 test('formats Kotlin source and is idempotent', async () => {
