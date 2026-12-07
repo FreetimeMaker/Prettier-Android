@@ -1,6 +1,7 @@
 # Prettier-Android
 
-Format Kotlin (`.kt` and `.kts`) and Android XML (`.xml`) with one Prettier plugin.
+Format Kotlin (`.kt`, `.kts`), Android XML (`.xml`), TOML (`.toml`), and YAML
+(`.yaml`, `.yml`) with one Prettier plugin.
 Kotlin runs in-process via WebAssembly. No Java, Gradle, or external formatter
 is required. The plugin works offline after npm installation.
 
@@ -19,7 +20,7 @@ Add the plugin to `.prettierrc.json`:
 ```
 
 ```sh
-npx prettier --write "**/*.{kt,kts,xml}"
+npx prettier --write "**/*.{kt,kts,xml,toml,yaml,yml}"
 ```
 
 Kotlin uses [Scalar Kotlin Formatter][kotlin] in `kotlinlang` style (four-space
@@ -32,9 +33,16 @@ Prettier to reindent element-only XML more aggressively, set
 `xmlWhitespaceSensitivity: "ignore"` in an override restricted to those files.
 Avoid applying it to string resources with significant whitespace.
 
+TOML (including `gradle/libs.versions.toml`) uses [prettier-plugin-toml][toml].
+YAML uses [prettier-plugin-yaml][yaml] with Prettier's built-in YAML printer.
+Both plugins' options can be set in the same Prettier config without listing
+extra plugins.
+
 ## Tests
 
-Run `npm test` to check parser inference and Kotlin and XML formatting.
+Run `npm test` to check parser inference and formatting for all four languages.
 
 [kotlin]: https://www.npmjs.com/package/@scalar/kotlin-fmt
 [xml]: https://github.com/prettier/plugin-xml
+[toml]: https://www.npmjs.com/package/prettier-plugin-toml
+[yaml]: https://www.npmjs.com/package/prettier-plugin-yaml

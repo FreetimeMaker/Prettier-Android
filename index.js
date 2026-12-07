@@ -1,9 +1,11 @@
-const { default: xml } = require('@prettier/plugin-xml')
+import xml from '@prettier/plugin-xml'
+import toml from 'prettier-plugin-toml'
+import * as yaml from 'prettier-plugin-yaml'
 
-module.exports = {
-    ...xml,
+export default {
     languages: [
         ...xml.languages,
+        ...toml.languages,
         {
             name: 'Kotlin',
             parsers: ['kotlin'],
@@ -13,6 +15,8 @@ module.exports = {
     ],
     parsers: {
         ...xml.parsers,
+        ...toml.parsers,
+        ...yaml.parsers,
         kotlin: {
             astFormat: 'android-kotlin',
             async parse(text, options) {
@@ -30,8 +34,11 @@ module.exports = {
     },
     printers: {
         ...xml.printers,
+        ...toml.printers,
         'android-kotlin': {
             print: (path) => path.node.formatted,
         },
     },
+    options: { ...xml.options, ...toml.options, ...yaml.options },
+    defaultOptions: { ...xml.defaultOptions, ...yaml.defaultOptions },
 }

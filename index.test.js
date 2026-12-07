@@ -1,15 +1,19 @@
-const assert = require('node:assert/strict')
-const test = require('node:test')
-const prettier = require('prettier')
-const plugin = require('./index.js')
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import * as prettier from 'prettier'
+
+import plugin from './index.js'
 
 const plugins = [plugin]
 
-test('infers Kotlin and XML parsers from Android filenames', async () => {
+test('infers parsers from Android project filenames', async () => {
     for (const [filepath, parser] of [
         ['Main.kt', 'kotlin'],
         ['build.gradle.kts', 'kotlin'],
         ['AndroidManifest.xml', 'xml'],
+        ['gradle/libs.versions.toml', 'toml'],
+        ['.github/workflows/build.yaml', 'yaml'],
+        ['lefthook.yml', 'yaml'],
     ]) {
         assert.equal(
             (await prettier.getFileInfo(filepath, { plugins })).inferredParser,
@@ -27,6 +31,32 @@ test('formats Android XML without changing mixed-content spacing', async () => {
         await prettier.format(input, { plugins, filepath: 'strings.xml' }),
         expected
     )
+})
+
+test('formats a Gradle version catalog with TOML plugin options', async () => {
+    const input = '[versions]\nkotlin="2.2.0"\n'
+    const options = { plugins, filepath: 'gradle/libs.versions.toml' }
+    assert.equal(
+        await prettier.format(input, options),
+        '[versions]\nkotlin = "2.2.0"\n'
+    )
+    assert.equal(
+        await prettier.format(input, {
+            ...options,
+            keyValueEqualsSignSpaceWidth: 0,
+        }),
+        input
+    )
+})
+
+test('formats YAML with the external plugin and its options', async () => {
+    const input = 'build: {runs: [lint,test]}\n'
+    const formatted = await prettier.format(input, {
+        plugins,
+        filepath: 'build.yml',
+        yamlQuoteKeys: true,
+    })
+    assert.equal(formatted, '"build": { "runs": [lint, test] }\n')
 })
 
 test('formats Kotlin source and is idempotent', async () => {
