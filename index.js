@@ -2,7 +2,6 @@ import xml from '@prettier/plugin-xml'
 import groovy from 'prettier-plugin-groovy'
 import java from 'prettier-plugin-java'
 import powershell from 'prettier-plugin-powershell'
-import * as properties from 'prettier-plugin-properties'
 import * as sh from 'prettier-plugin-sh'
 import toml from 'prettier-plugin-toml'
 import * as yaml from 'prettier-plugin-yaml'
@@ -12,7 +11,6 @@ export default {
         ...xml.languages,
         ...toml.languages,
         ...java.languages,
-        ...properties.languages,
         ...powershell.languages,
         ...sh.languages.filter((language) => language.name === 'Shell'),
         ...groovy.languages.map((language) => ({
@@ -36,7 +34,6 @@ export default {
         ...toml.parsers,
         ...yaml.parsers,
         ...java.parsers,
-        ...properties.parsers,
         ...groovy.parsers,
         ...powershell.parsers,
         sh: sh.parsers.sh,
@@ -59,7 +56,6 @@ export default {
         ...xml.printers,
         ...toml.printers,
         ...java.printers,
-        ...properties.printers,
         ...groovy.printers,
         ...powershell.printers,
         sh: sh.printers.sh,
@@ -71,7 +67,6 @@ export default {
         ...xml.options,
         ...toml.options,
         ...yaml.options,
-        ...properties.options,
         ...powershell.options,
         ...sh.options,
     },
