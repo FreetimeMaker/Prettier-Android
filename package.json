@@ -1,6 +1,6 @@
 {
     "name": "prettier-android",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "description": "A Prettier plugin for Android and Kotlin Multiplatform projects.",
     "type": "module",
     "main": "index.js",
@@ -11,7 +11,8 @@
         "lefthook": true
     },
     "files": [
-        "index.js"
+        "index.js",
+        "CHANGELOG.md"
     ],
     "engines": {
         "node": ">=20"
