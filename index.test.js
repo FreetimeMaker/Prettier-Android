@@ -19,8 +19,7 @@ test('infers parsers from Android project filenames', async () => {
         ['scripts/helpers.psm1', 'powershell'],
         ['scripts/settings.psd1', 'powershell'],
         ['app/src/main/java/example/MainActivity.java', 'java'],
-        ['gradle.properties', 'dot-properties'],
-        ['gradle/wrapper/gradle-wrapper.properties', 'dot-properties'],
+
         ['app/build.gradle', 'groovy'],
         ['settings.gradle', 'groovy'],
         ['iosApp/Info.plist', 'xml'],
@@ -79,17 +78,6 @@ test('formats Java sources without a JVM', async () => {
             filepath: 'MainActivity.java',
         }),
         'class MainActivity {\n\n  int answer() {\n    return 42;\n  }\n}\n'
-    )
-})
-
-test('formats Gradle properties and preserves escaped Windows paths', async () => {
-    const input = String.raw`sdk.dir=C:\\Android\\Sdk`
-    assert.equal(
-        await prettier.format(input, {
-            plugins,
-            filepath: 'gradle.properties',
-        }),
-        String.raw`sdk.dir = C:\\Android\\Sdk` + '\n'
     )
 })
 

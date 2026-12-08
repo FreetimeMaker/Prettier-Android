@@ -1,6 +1,6 @@
 {
     "name": "prettier-android",
-    "version": "1.2.0",
+    "version": "2.0.0",
     "description": "A Prettier plugin for Android and Kotlin Multiplatform projects.",
     "type": "module",
     "main": "index.js",

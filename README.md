@@ -9,8 +9,7 @@ is required. The plugin works offline after npm installation.
 - Android manifests and resources (`.xml`) and XML-based iOS files (`.plist`,
   `.entitlements`, `.xcprivacy`, `.storyboard`, `.xib`). Binary plists are not
   supported.
-- Gradle version catalogs (`.toml`), build and wrapper settings (`.properties`),
-  and CI workflows (`.yaml`, `.yml`).
+- Gradle version catalogs (`.toml`) and CI workflows (`.yaml`, `.yml`).
 - Shell (`.sh`, `.bash`) and PowerShell scripts, modules, and data files
   (`.ps1`, `.psm1`, `.psd1`).
 
@@ -29,12 +28,11 @@ Add the plugin to `.prettierrc.json`:
 ```
 
 ```sh
-npx prettier --write "**/*.{kt,kts,java,gradle,groovy,xml,plist,entitlements,xcprivacy,storyboard,xib,toml,properties,yaml,yml,sh,bash,ps1,psm1,psd1}"
+npx prettier --write "**/*.{kt,kts,java,gradle,groovy,xml,plist,entitlements,xcprivacy,storyboard,xib,toml,yaml,yml,sh,bash,ps1,psm1,psd1}"
 ```
 
-Add generated files, build directories, and machine-specific files such as
-`local.properties` to your project's `.prettierignore` before running the bulk
-command.
+Add generated files, build directories, and machine-specific files to your
+project's `.prettierignore` before running the bulk command.
 
 Kotlin uses [Scalar Kotlin Formatter][kotlin] in `kotlinlang` style (four-space
 indentation). It honors Prettier's `printWidth` and `endOfLine`, but does not
